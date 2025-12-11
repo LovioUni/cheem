@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+{% include 'header.html' %}
+
+<body>
+  <section id="snippet-3" class="wrapper bg-light wrapper-border">
+    <div class="container pt-5 pb-13">
+
+      <h2 class="display-4 mb-3 text-center">Buscaminas Cheems</h2>
+      <p class="lead text-center mb-10 px-md-16 px-lg-0">Lista de ganadores</p>
+
+      <div class="text-center mb-4">
+        <a href="/" class="btn btn-primary">Volver al juego</a>
+      </div>
+
+      <div class="text-center mb-4">
+            {% if winners %}
+            <div class="alert alert-success">
+                <strong>Mejor puntuación:</strong> 
+                {{ winners[0].name }} con {{ winners[0].intentos }} intento{{ 's' if winners[0].intentos != 1 else '' }}
+            </div>
+            {% endif %}
+        </div>
+
+      <div class="table-responsive">
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Email</th>
+              <th>Frase</th>
+              <th>Intentos</th>
+              <th>Fecha</th>
+              <th>Acción</th>
+            </tr>   
+          </thead>
+          <tbody>
+            {% for w in winners %}
+            <tr>
+              <td>{{ w.name }}</td>
+              <td>{{ w.email }}</td>
+              <td>{{ w.phrase }}</td>
+              <td>{{ w.intentos }}</td>
+              <td>
+                {% if w.creado %}
+                  {{ w.creado.strftime('%d/%m/%Y') }}
+                {% else %}
+                  -
+                {% endif %}
+              </td>
+              <td>
+                <form action="/winner/{{ w.id }}" method="POST" 
+                      onsubmit="return confirm('¿Eliminar a {{ w.name }}?')">
+                  <button type="submit" class="btn btn-danger btn-sm">Eliminar</button>
+                </form>
+              </td>
+            </tr>
+            {% else %}
+            <tr>
+              <td colspan="6" class="text-center py-4">
+                No hay ganadores aún.
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </section>
+
+  {% include 'footer.html' %}
+</body>
+</html>
